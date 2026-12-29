@@ -16,11 +16,14 @@ Esme is a dense, decoder-only Transformer. Its narrow layers leave room for
 a deeper network within the parameter budget.
 
 - **Backbone** — 30 layers, 768 hidden dimensions and a 1,024-token context window.
-- **Attention** — 12 query heads share 4 key/value heads per layer, with
-  rotary position embeddings and query/key normalization.
-- **Feed-forward** — SwiGLU with 2,048 hidden units and pre-layer RMSNorm.
-- **Tokenizer** — byte-level BPE with a 32,768-token vocabulary. The input
-  embeddings and output projection share weights.
+- **Grouped-query attention** — 12 query heads share 4 key/value heads per layer.
+- **Positional encoding** — rotary position embeddings (RoPE) applied to queries and keys.
+- **Normalization** — RMSNorm before attention and feed-forward layers, plus
+  per-head normalization of queries and keys.
+- **Feed-forward** — SwiGLU with 2,048 hidden units.
+- **Tied embeddings** — sharing the input embedding matrix with the output
+  projection saves 25.2M parameters.
+- **Tokenizer** — byte-level BPE with a 32,768-token vocabulary.
 
 [Model implementation](src/esme_pretrain/modeling/backbone.py) ·
 [Design decisions](docs/architecture.md)
@@ -34,6 +37,8 @@ Esme completed one pass through the training split of FineWeb-Edu’s
 - **Batch size** — 393,216 tokens per optimizer step.
 - **Optimization** — fused AdamW with a peak learning rate of `6e-4` and
   a warmup-stable-decay schedule.
+- **Regularization** — training adds a z-loss penalty weighted by `1e-4`
+  to the cross-entropy loss. Validation excludes this penalty.
 - **Runtime** — bfloat16 mixed precision, `torch.compile` and gradient accumulation.
 
 On a fixed set of 10M validation tokens, the final checkpoint reached a
