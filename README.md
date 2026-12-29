@@ -34,28 +34,36 @@ Esme made one pass through the training split of FineWeb-Edu’s `sample-10BT` s
   on the same B200, an optimized loop and pretokenized shards raised median
   training-step throughput **1.57×**, from 266,478 to 418,466 tokens/sec.
 
-## Where Esme leads and where it trails
+## Esme leads on 6 of 7 zero-shot tasks
 
-The comparison covers seven zero-shot tasks and two text samples from different domains.
+Pythia led on LAMBADA, which tests word prediction in fiction.
 
-- **Zero-shot accuracy** — Esme led on six of seven tasks. Pythia led on
-  LAMBADA, which tests word prediction in fiction.
-- **Text prediction** — Esme used the fewest bits per byte on FineWeb-Edu.
-  Pythia used the fewest on the Pile.
-
-| Measure | Esme-214M-Base | Cerebras-GPT-256M | Pythia-160M |
+| Zero-shot accuracy ↑ | Esme-214M-Base | Cerebras-GPT-256M | Pythia-160M |
 | --- | ---: | ---: | ---: |
-| Mean zero-shot accuracy ↑ | **40.8%** | 34.7% | 36.5% |
-| LAMBADA accuracy ↑ | 30.7% | 29.4% | **35.4%** |
-| FineWeb-Edu validation, bits/byte ↓ | **0.901** | 1.065 | 1.017 |
-| Pile test, bits/byte ↓ | 1.283 | 0.955 | **0.902** |
+| ARC-Challenge | **24.4%** | 16.9% | 19.5% |
+| ARC-Easy | **58.1%** | 41.0% | 43.6% |
+| HellaSwag | **32.5%** | 27.4% | 28.4% |
+| LAMBADA | 30.7% | 29.4% | **35.4%** |
+| OpenBookQA | **20.6%** | 15.8% | 15.0% |
+| PIQA | **65.9%** | 61.4% | 62.3% |
+| WinoGrande | **53.1%** | 51.3% | 51.3% |
+| **Mean accuracy** | **40.8%** | 34.7% | 36.5% |
+
+### Text prediction by domain
+
+Lower bits per byte means better prediction on the same text.
+
+- **FineWeb-Edu validation** — Esme led at **0.901** bits/byte, followed by
+  Pythia at 1.017 and Cerebras at 1.065.
+- **Pile test** — Pythia led at **0.902** bits/byte, followed by Cerebras
+  at 0.955 and Esme at 1.283.
 
 The [evaluation](configs/baseline_eval.json) used the same inputs
 for all three models and 500 documents per text slice. Training data and
 compute budgets differed, so these results cannot isolate the effect of
 the architecture.
 
-[See all seven scores and the evaluation method](docs/experiments.md#baseline-comparison)
+[Evaluation method and baseline checks](docs/experiments.md#baseline-comparison)
 
 ## Inspect the training plan
 
