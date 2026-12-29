@@ -1,14 +1,18 @@
 # esme-pretrain
 
-I built **Esme-214M-Base** from scratch in PyTorch, training a 214M-parameter
-decoder on 10.2B FineWeb-Edu tokens on one B200. How well does a model
-trained on educational text predict fiction and other kinds of writing?
+**Esme-214M-Base** is a 214M-parameter language model trained from scratch
+in PyTorch on 10.2B FineWeb-Edu tokens using one B200. The evaluation tests
+how well training on educational text transfers to other domains.
 
 This repo takes raw text through tokenizer training, pretraining, evaluation
 and export. The [30-layer decoder](src/esme_pretrain/modeling/backbone.py)
 uses grouped-query attention and tied embeddings. The same checkpoint feeds
 [posttraining](https://github.com/adamthuvesen/esme-posttrain) and
 [serving](https://github.com/adamthuvesen/llm-infer).
+
+In a [follow-up benchmark](docs/run-cards/throughput-bench-b200.md#result)
+on the same B200, training loop and data pipeline changes increased median
+training-step throughput **1.57×**, from 266,478 to 418,466 tokens/sec.
 
 ## Where Esme leads and where it trails
 
