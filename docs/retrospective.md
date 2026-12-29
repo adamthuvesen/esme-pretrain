@@ -97,7 +97,7 @@ B200. The accepted numbers, including the post-run fixed-validation eval (CE
 artifact hashes in the run card's
 [Accepted Result](run-cards/pretrain-214m-b200.md) section, and the loss and
 throughput series are plotted in the committed
-[telemetry figures](../README.md#training-telemetry). One honesty note on
+[telemetry figures](experiments.md#training-telemetry). One honesty note on
 those figures: the MFU curve is computed from tokens/sec and FLOPs-per-token
 at plot time. No raw MFU measurement exists.
 
@@ -138,7 +138,7 @@ own small lesson about where to keep pre-registrations.
 The expectation about Pythia was wrong. Esme won 6 of 7 downstream tasks
 against both baselines, averaging 0.408 against Cerebras's 0.347 and Pythia's
 0.365. The full table is in the
-[README](../README.md#the-base-model-beats-two-public-baselines), backed by the pinned
+[baseline comparison](experiments.md#baseline-comparison), backed by the pinned
 [config](../configs/baseline_eval.json). The shape of the one loss says as
 much as the wins: LAMBADA tests fiction, FineWeb-Edu barely contains fiction,
 and on bits per byte each model wins its home text (Esme 0.901 on FineWeb-Edu

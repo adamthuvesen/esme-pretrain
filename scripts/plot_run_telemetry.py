@@ -6,7 +6,7 @@
 #   "kaleido>=1.0",
 # ]
 # ///
-"""Render README training-telemetry figures from pretrain run artifacts.
+"""Render training-telemetry figures from pretrain run artifacts.
 
 Reads `metrics.jsonl`, `throughput.csv`, and `run-summary.json` from a run
 directory and exports two static SVG cards into `assets/`:
@@ -450,7 +450,7 @@ def build_throughput_figure(telemetry: RunTelemetry) -> go.Figure:
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Render README telemetry SVGs for a pretrain run.")
+    parser = argparse.ArgumentParser(description="Render telemetry SVGs for a pretrain run.")
     parser.add_argument(
         "--run-dir",
         type=Path,
