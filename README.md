@@ -34,9 +34,9 @@ Esme made one pass through the training split of FineWeb-Edu’s `sample-10BT` s
   on the same B200, an optimized loop and pretokenized shards raised median
   training-step throughput **1.57×**, from 266,478 to 418,466 tokens/sec.
 
-## Esme leads on 6 of 7 zero-shot tasks
+## Zero-shot evaluation
 
-Pythia led on LAMBADA, which tests word prediction in fiction.
+Each model received the same prompts across seven tasks, with no examples.
 
 | Zero-shot accuracy ↑ | Esme-214M-Base | Cerebras-GPT-256M | Pythia-160M |
 | --- | ---: | ---: | ---: |
