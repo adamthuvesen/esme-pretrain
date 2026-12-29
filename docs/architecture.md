@@ -238,7 +238,7 @@ recipe while leaving enough feed-forward capacity for posttraining and serving.
 Qwen3 is the closest current reference for the modern dense transformer stack.
 MobileLLM is the main reference for the deep/thin thesis at sub-billion scale.
 SmolLM2 is a useful nearby small-model comparison point. The public reference
-list lives at the bottom of the root [`README.md`](../README.md).
+list is in the [experiment references](experiments.md#references).
 
 The code, tokenizer, weights, and training artifacts are all local to this repo.
 

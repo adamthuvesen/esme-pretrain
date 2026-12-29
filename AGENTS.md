@@ -13,7 +13,7 @@ base-model pretraining from raw text through checkpoint eval and export.
 | 214M B200 config, budget, artifacts, abort rules | `docs/run-cards/pretrain-214m-b200.md` |
 | Scaling study: design, predictions, fit method, commands | `docs/run-cards/scaling-study-b200.md` |
 | GPU selection and Modal safety | `docs/run-cards/pretrain-214m-b200.md` (Hardware, Modal Safety) |
-| CLI surface and quick commands | `README.md` |
+| CLI surface and quick commands | [Dry run](README.md#inspect-the-training-plan) and [commands](docs/experiments.md#commands) |
 
 If docs and code disagree, fix the stale doc in the same change.
 

@@ -3,7 +3,7 @@
 `Esme-214M-Base` is trained, evaluated, and exported. It is a 213,960,192-parameter
 dense decoder trained on `10,229,514,240` FineWeb-Edu tokens over `26,015` steps
 ([run card](run-cards/pretrain-214m-b200.md)). Posttraining and serving work
-from its export bundle in the [related repositories](../README.md#related-repositories).
+from its export bundle in the [related repositories](experiments.md#related-repositories).
 
 ## Experiments
 
