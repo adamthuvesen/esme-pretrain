@@ -8,28 +8,32 @@ and [serving](https://github.com/adamthuvesen/llm-infer).
 
 ## Model and training
 
-Esme uses a [30-layer decoder](src/esme_pretrain/modeling/backbone.py)
-with a hidden width of 768 and a 1,024-token context window. Each layer
-groups 12 query heads around four key/value heads. The input embeddings
-and output projection share weights across a 32,768-token vocabulary.
+### Architecture
 
-The pipeline reserves 1% of documents for validation by hashing document
-IDs. A byte-level BPE tokenizer converts the remaining text into training
-sequences. The [original run](docs/run-cards/pretrain-214m-b200.md#accepted-result)
-processed 393,216 tokens per step for 26,015 steps on one B200, using
-bfloat16 and fused AdamW with a warmup, stable phase and learning-rate
-decay. The final checkpoint reached **2.7756 cross-entropy loss** on a
-fixed set of 10M validation tokens.
+- **Decoder** — [30 layers](src/esme_pretrain/modeling/backbone.py), 768 hidden
+  dimensions and a 1,024-token context window.
+- **Grouped-query attention** — 12 query heads share four key/value heads per layer.
+- **Tokenizer** — byte-level BPE with a 32,768-token vocabulary. The input
+  embeddings and output projection share weights.
 
-In a [follow-up benchmark](docs/run-cards/throughput-bench-b200.md#result)
-on the same B200, an optimized training loop and pretokenized shards raised
-median training-step throughput **1.57×**, from 266,478 to 418,466 tokens/sec.
+### Pretraining on one B200
+
+- **Data** — a hash of each FineWeb-Edu document ID reserves 1% of documents
+  for validation. The training stream follows dataset order.
+- **Schedule** — 26,015 steps of 393,216 tokens each, with learning-rate
+  warmup, a stable phase and decay. Training used bfloat16 and fused AdamW.
+- **Validation** — the [final checkpoint](docs/run-cards/pretrain-214m-b200.md#accepted-result)
+  reached a cross-entropy loss of **2.7756** on 10M fixed validation tokens.
+- **Throughput** — in a [follow-up benchmark](docs/run-cards/throughput-bench-b200.md#result)
+  on the same B200, an optimized loop and pretokenized shards raised median
+  training-step throughput **1.57×**, from 266,478 to 418,466 tokens/sec.
 
 ## Where Esme leads and where it trails
 
-Esme scored highest on six of seven zero-shot tasks. Pythia led on LAMBADA,
-a fiction task. The ranking also changed with the text used to measure
-prediction quality.
+- **Zero-shot accuracy** — Esme led on six of seven tasks. Pythia led on
+  LAMBADA, which tests word prediction in fiction.
+- **Text prediction** — Esme used the fewest bits per byte on FineWeb-Edu.
+  Pythia used the fewest on the Pile.
 
 | Measure | Esme-214M-Base | Cerebras-GPT-256M | Pythia-160M |
 | --- | ---: | ---: | ---: |
@@ -47,9 +51,8 @@ the architecture.
 
 ## Inspect the training plan
 
-With Python 3.14, uv and Make, run from the repository root. The dry run
-prints the resolved configuration and budget without fetching the corpus
-or launching a GPU job.
+Run from the repository root with Python 3.14, uv and Make. The dry run
+prints the configuration and budget without downloading data or starting a GPU job.
 
 ```bash
 make install
