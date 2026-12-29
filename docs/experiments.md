@@ -43,7 +43,7 @@ sustained 215,714 tokens/sec over training.
 A before/after benchmark on one B200 measured the production 214M training
 step at `418,466` tokens/sec, against `266,478` for the code and data path that
 trained the base model. MFU went from 18.6 to 29.1 percent and peak memory from
-40.7 to 27.3 GB. On the production path, one host sync per step, native
+40.7 to 27.3 GiB. On the production path, one host sync per step, native
 grouped-query attention, and a compiled loss give 1.21x, and pre-tokenized,
 shuffled token shards give a further 1.30x. Five predictions were written before the benchmark ran,
 and the [run card](run-cards/throughput-bench-b200.md) scores each one.
@@ -120,7 +120,7 @@ conventions that matter when you compare runs.
 
 ## Commands
 
-Start with the [dry run](../README.md#inspect-the-training-plan) and
+Start with the [dry run](../README.md#quickstart) and
 [offline checks](../AGENTS.md#gates). Run these examples from the repository
 root after replacing angle-bracket placeholders with local paths or values.
 Evaluation requires local artifacts. The public baseline commands download

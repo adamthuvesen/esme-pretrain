@@ -118,7 +118,7 @@ fresh clone (run outputs are gitignored):
   loss with sampling noise in the trend. The post-run fixed-validation eval
   below is the reference number.
 - Steady throughput `215,714` tokens/sec (peak `239,908`) on one B200; peak
-  GPU memory `40.69` GB. The full series are plotted in the committed
+  GPU memory `40.69` GiB. The full series are plotted in the committed
   telemetry figures under `assets/`.
 - Post-run fixed-validation eval over `10,002,432` tokens and `44,478,593`
   bytes (`token_batch_sha256` `1e1bb2aa...`): CE loss `2.7756`, bits per byte
