@@ -1,5 +1,7 @@
 # esme-pretrain
 
+![License](https://img.shields.io/github/license/adamthuvesen/esme-pretrain) ![Python](https://img.shields.io/badge/python-3.14%2B-blue)
+
 **Esme-214M-Base** is a 214M-parameter language model trained from scratch
 in PyTorch on 10.2B FineWeb-Edu tokens. This repository takes raw text
 through tokenizer training, pretraining and evaluation, then exports the
@@ -10,6 +12,8 @@ and [serving](https://github.com/adamthuvesen/llm-infer).
 
 ### Architecture
 
+Esme uses a deep, narrow Transformer to fit 30 layers into 214M parameters.
+
 - **Decoder** — [30 layers](src/esme_pretrain/modeling/backbone.py), 768 hidden
   dimensions and a 1,024-token context window.
 - **Grouped-query attention** — 12 query heads share four key/value heads per layer.
@@ -17,6 +21,8 @@ and [serving](https://github.com/adamthuvesen/llm-infer).
   embeddings and output projection share weights.
 
 ### Pretraining on one B200
+
+Esme made one pass through the training split of FineWeb-Edu’s `sample-10BT` subset.
 
 - **Data** — a hash of each FineWeb-Edu document ID reserves 1% of documents
   for validation. The training stream follows dataset order.
@@ -29,6 +35,8 @@ and [serving](https://github.com/adamthuvesen/llm-infer).
   training-step throughput **1.57×**, from 266,478 to 418,466 tokens/sec.
 
 ## Where Esme leads and where it trails
+
+The comparison covers seven zero-shot tasks and two text samples from different domains.
 
 - **Zero-shot accuracy** — Esme led on six of seven tasks. Pythia led on
   LAMBADA, which tests word prediction in fiction.
