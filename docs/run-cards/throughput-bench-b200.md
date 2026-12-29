@@ -142,21 +142,21 @@ imported its assigned source tree. Raw rows:
 
 | Variant | Median tokens/sec | p10-p90 | MFU | Peak memory |
 | --- | ---: | ---: | ---: | ---: |
-| `before-fixed` | 344,906 | 344,198-345,528 | 24.0% | 40.69 GB |
-| `after-fixed` | 421,183 | 420,117-422,108 | 29.3% | 27.29 GB |
-| `before-stream` | 266,478 | 245,356-276,657 | 18.6% | 40.69 GB |
-| `after-stream` | 322,962 | 315,601-328,523 | 22.5% | 27.29 GB |
-| `after-shards` | 418,466 | 415,599-422,784 | 29.1% | 27.29 GB |
-| `before-fixed-repeat` | 343,457 | 342,227-345,377 | 23.9% | 40.69 GB |
+| `before-fixed` | 344,906 | 344,198-345,528 | 24.0% | 40.69 GiB |
+| `after-fixed` | 421,183 | 420,117-422,108 | 29.3% | 27.29 GiB |
+| `before-stream` | 266,478 | 245,356-276,657 | 18.6% | 40.69 GiB |
+| `after-stream` | 322,962 | 315,601-328,523 | 22.5% | 27.29 GiB |
+| `after-shards` | 418,466 | 415,599-422,784 | 29.1% | 27.29 GiB |
+| `before-fixed-repeat` | 343,457 | 342,227-345,377 | 23.9% | 40.69 GiB |
 
 The drift control, `before-fixed-repeat`, is `0.4` percent below
 `before-fixed`, inside the 2 percent bound. The before tree's peak memory,
-`40.69` GB, equals the base model run's recorded peak, an independent check that
+`40.69` GiB, equals the base model run's recorded peak, an independent check that
 `before` is the production code.
 
 **Headline.** The production path went from `266,478` tokens/sec (stream,
 before) to `418,466` (shards, after): `1.57x`, MFU `18.6` -> `29.1` percent,
-peak memory `40.69` -> `27.29` GB. The two changes compose:
+peak memory `40.69` -> `27.29` GiB. The two changes compose:
 
 - Loop, GQA, and compiled loss, on the streaming path: `266,478` -> `322,962`,
   `1.21x` (`1.22x` on the fixed batch).
@@ -172,7 +172,7 @@ peak memory `40.69` -> `27.29` GB. The two changes compose:
    26,015 steps, and streaming throughput varies by about 12 percent between
    sessions, so stream numbers compare only within one session.
 3. Confirmed. `after-fixed` beats `before-fixed` by `22.1` percent, and peak
-   memory drops by `13.4` GB, more than the `3.2` GB fp32 logits copy alone.
+   memory drops by `13.4` GiB, more than the `3.2` GB fp32 logits copy alone.
    The three loop changes ran as one bundle, so their separate shares are not
    measured.
 4. Confirmed. `after-shards` is `0.6` percent below `after-fixed`. Shards leave
