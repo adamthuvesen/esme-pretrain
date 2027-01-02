@@ -45,9 +45,9 @@ Domain terms are in `GLOSSARY.md` and decisions in `docs/adr/`. A change that ad
 
 ```bash
 make install  # sync the locked dev environment; run first in a fresh clone
-make check    # Ruff, strict basedpyright, import-linter, fast offline CPU tests; first CI job
+make check    # Ruff, strict basedpyright, import-linter, fast offline CPU tests; CI check job
 make fix      # ruff format and safe lint fixes
-make slow     # slow offline tests (statistical fits); second CI job
+make slow     # slow offline tests (statistical fits); CI verify job
 uv run esme-pretrain pretrain-214m-b200 --config configs/pretrain_214m_b200.json --dry-run --json
 ```
 
